@@ -100,6 +100,47 @@ bunx skills add eduvhc/agent-skills --skill dotnet-native-aot
 
 ---
 
+## 🧩 Claude Code plugin marketplace (shared skills)
+
+This repo is also a Claude Code plugin marketplace, `eduvhc-skills`. It is the **single source of
+reusable skills** for every project. Repo-specific skills stay in each repo's own
+`.agents/skills/` or `.claude/skills/`.
+
+| Plugin | Skills | Source |
+|--------|--------|--------|
+| `dotnet` | `dotnet-aspire`, `opentelemetry-dotnet`, `dotnet-native-aot`, `azure-devops-dotnet` | this repo |
+| `frontend-design` | `frontend-design` | [anthropics/skills](https://github.com/anthropics/skills), pinned by SHA |
+| `react-web` | `web-design-guidelines`, `react-best-practices`, `composition-patterns`, `react-view-transitions` | [vercel-labs/agent-skills](https://github.com/vercel-labs/agent-skills), pinned by SHA |
+
+**Install once per machine (user scope, available in every project):**
+
+```bash
+claude plugin marketplace add eduvhc/agent-skills
+claude plugin install frontend-design@eduvhc-skills
+claude plugin install react-web@eduvhc-skills
+claude plugin install dotnet@eduvhc-skills
+```
+
+**Declare in a project** (commit `.claude/settings.json`) so collaborators know which shared plugins it uses:
+
+```json
+{
+  "extraKnownMarketplaces": {
+    "eduvhc-skills": { "source": { "source": "github", "repo": "eduvhc/agent-skills" } }
+  },
+  "enabledPlugins": {
+    "frontend-design@eduvhc-skills": true,
+    "react-web@eduvhc-skills": true
+  }
+}
+```
+
+**Updating upstream skills:** bump the `sha` in `.claude-plugin/marketplace.json`, review the
+upstream diff, run `claude plugin validate .`, then commit. Consumers pick it up with
+`claude plugin marketplace update eduvhc-skills`.
+
+---
+
 ## 🚀 Quick Start
 
 ### Install All Skills
