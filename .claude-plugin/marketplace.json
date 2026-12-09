@@ -1,0 +1,59 @@
+{
+  "$schema": "https://anthropic.com/claude-code/marketplace.schema.json",
+  "name": "eduvhc-skills",
+  "owner": {
+    "name": "eduvhc",
+    "url": "https://github.com/eduvhc"
+  },
+  "metadata": {
+    "description": "Shared agent skills reused across all eduvhc / iedora projects. Repo-specific skills stay in each repo's .agents/skills/.",
+    "version": "1.0.0"
+  },
+  "plugins": [
+    {
+      "name": "dotnet",
+      "description": ".NET 10 skills: Aspire, OpenTelemetry, Native AOT, Azure DevOps pipelines",
+      "category": "development",
+      "tags": ["dotnet", "aspire", "opentelemetry", "aot", "azure-devops"],
+      "source": "./",
+      "strict": false,
+      "skills": [
+        "./dotnet-aspire",
+        "./opentelemetry-dotnet",
+        "./dotnet-native-aot",
+        "./azure-devops-dotnet"
+      ]
+    },
+    {
+      "name": "frontend-design",
+      "description": "Anthropic's frontend-design skill: distinctive, production-grade UIs that avoid the generic AI look (landing pages, dashboards, components)",
+      "category": "design",
+      "tags": ["frontend", "design", "ui", "landing-page", "dashboard"],
+      "source": {
+        "source": "github",
+        "repo": "anthropics/skills",
+        "sha": "c82f95bc9d46711013adb11f692bcd915f559ce0"
+      },
+      "strict": false,
+      "skills": ["./skills/frontend-design"]
+    },
+    {
+      "name": "react-web",
+      "description": "Vercel's React/web skills: web design guidelines review, React & Next.js performance, composition patterns, view transitions",
+      "category": "development",
+      "tags": ["react", "nextjs", "web-design", "accessibility", "performance"],
+      "source": {
+        "source": "github",
+        "repo": "vercel-labs/agent-skills",
+        "sha": "5a37a6329fbad3666c3207392a6a7c0110e92efb"
+      },
+      "strict": false,
+      "skills": [
+        "./skills/web-design-guidelines",
+        "./skills/react-best-practices",
+        "./skills/composition-patterns",
+        "./skills/react-view-transitions"
+      ]
+    }
+  ]
+}
